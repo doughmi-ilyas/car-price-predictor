@@ -27,6 +27,7 @@ erreurs et script de prédiction.
 - [Résultats](#résultats)
 - [Installation](#installation)
 - [Utilisation](#utilisation)
+- [Tests et CI](#tests-et-ci)
 - [Structure](#structure)
 - [Limites](#limites)
 
@@ -211,6 +212,17 @@ Prix estime : 638,295 INR (~63,957 MAD)
 Un modèle absent du dataset n'active aucune colonne `bm_*` et reçoit un nouveau
 `bm_code` : la prédiction s'appuie alors sur les autres caractéristiques et elle est moins
 précise.
+
+## Tests et CI
+
+Les fonctions de nettoyage et de traitement des outliers sont couvertes par 7 tests `pytest`
+(`tests/`). Une GitHub Action (`.github/workflows/ci.yml`) lance `ruff` puis `pytest` à chaque
+push et pull request.
+
+```bash
+pip install -r requirements-dev.txt
+pytest -q
+```
 
 ## Structure
 
